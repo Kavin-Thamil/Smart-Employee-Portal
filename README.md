@@ -1,115 +1,145 @@
-# ☁️ Smart Employee Portal
+# Smart Employee Portal
 
-> A cloud-native employee management platform built with Python (Flask) and deployed on AWS infrastructure.
+A cloud-based employee and document management platform built with Python, Flask and AWS.
 
-Smart Employee Portal is a secure, cloud-hosted web application designed for employee document management and administrative workflows. Built with Flask and deployed across a custom AWS architecture, it emphasizes cloud security, role-based access control (RBAC), and high availability.
-
----
-
-## ✨ Key Features
-
-### 🔐 Secure Employee & Document Workflows
-- Employee authentication and session handling for secure portal access
-- Document upload, retrieval, and management with role-based permissions
-- CRUD operations for administrative oversight of employee records
-
-### ☁️ AWS Cloud Infrastructure & Networking
-- **Amazon EC2 & VPC:** Deployed on Linux EC2 instances inside a custom Virtual Private Cloud (VPC) with structured public/private subnets and Security Groups
-- **Application Load Balancer (ALB):** Routes incoming HTTP/HTTPS traffic to ensure high availability and load distribution
-- **Amazon S3 & IAM:** Secure document storage using IAM role-based access—zero hardcoded AWS credentials in the codebase
-- **Amazon RDS (MySQL):** Managed relational database instance isolated within private subnets for enhanced data security
-
-### 📊 Automated Monitoring & Alerting
-- **Amazon CloudWatch:** Real-time logging and metric tracking for server health and application performance
-- **Amazon SNS:** Automated notification alerts triggered by system load anomalies or infrastructure events
+Smart Employee Portal provides a platform for managing employee records and documents, with authentication, role-based access control and an AWS-hosted infrastructure.
 
 ---
 
-## 🛠 Tech Stack
+### Features
 
-### Application Layer
-- Python 3.x
-- Flask & Gunicorn
-- HTML5, CSS3, Bootstrap 5
-
-### Cloud & DevOps (AWS)
-- Amazon EC2, VPC, ALB
-- Amazon S3, IAM Roles
-- Amazon CloudWatch & SNS
-- Linux (Amazon Linux / Ubuntu)
-
-### Database
-- Amazon RDS (MySQL)
-- Flask-SQLAlchemy
+- **Authentication:** Secure employee login, session handling and portal access.
+- **Document Management:** Upload, retrieve and manage employee documents with role-based permissions.
+- **Employee Management:** CRUD operations for employee records and administrative workflows.
+- **Cloud Infrastructure:** Application deployment using Amazon EC2 within a custom Virtual Private Cloud (VPC).
+- **Load Balancing:** Application Load Balancer (ALB) for distributing incoming traffic.
+- **Cloud Storage:** Amazon S3 for document storage with IAM-based access permissions.
+- **Database Management:** Amazon RDS (MySQL) for managed relational data storage.
+- **Monitoring & Alerts:** CloudWatch for infrastructure monitoring and SNS for automated notifications.
 
 ---
 
-## 📐 Cloud Architecture Overview
+### Tech Stack
 
-[ Client / Browser ]
-        │
-        ▼
-[ Application Load Balancer (ALB) ]
-        │
-        ├──► [ Public Subnet: EC2 Instance (Flask + Gunicorn) ] ──► [ Amazon S3 Document Storage ]
-        │                                                      ──► [ Amazon CloudWatch / SNS ]
-        │
-        └──► [ Private Subnet: Amazon RDS MySQL Database ]
+**Backend:** Python, Flask, Flask-SQLAlchemy, Gunicorn
+
+**Frontend:** HTML5, CSS3, Bootstrap 5
+
+**Database:** MySQL, Amazon RDS
+
+**Cloud Infrastructure:** Amazon EC2, VPC, ALB, S3, IAM, CloudWatch, SNS
+
+**Environment & Tools:** Linux, python-dotenv, Git
 
 ---
 
-## 🚀 Local Development Setup
+### Architecture
 
-### Prerequisites
+```text
+                  Client / Browser
+                         |
+                         v
+              Application Load Balancer
+                         |
+             +-----------+-----------+
+             |                       |
+             v                       v
+       Flask Application        Amazon RDS
+       EC2 Instance             MySQL Database
+             |
+       +-----+------+
+       |            |
+       v            v
+   Amazon S3    CloudWatch
+   Documents        |
+                    v
+                  Amazon SNS
+               Notifications
+```
+
+---
+
+### Getting Started
+
+#### Prerequisites
+
 - Python 3.10+
 - MySQL Server
-- AWS Account (for S3/RDS integration if testing cloud features locally)
 - Git
+- AWS Account (for S3 and RDS integration when testing cloud features locally)
 
-### Installation
+#### Installation
 
-1. **Clone the repository:**
-   git clone https://github.com/Kavin-Thamil/Smart-Employee-Portal.git
-   cd Smart-Employee-Portal
+**1. Clone the repository**
 
-2. **Create and activate a virtual environment:**
-   python -m venv venv
-   - **Windows:** venv\Scripts\activate
-   - **macOS / Linux:** source venv/bin/activate
+```bash
+git clone https://github.com/Kavin-Thamil/Smart-Employee-Portal.git
+cd Smart-Employee-Portal
+```
 
-3. **Install dependencies:**
-   pip install -r requirements.txt
+**2. Create a virtual environment**
 
-4. **Configure environment variables:**
-   Create a .env file in the root directory:
-   SECRET_KEY=your_secret_key
-   FLASK_ENV=development
-   DB_HOST=127.0.0.1
-   DB_USER=root
-   DB_PASSWORD=your_local_db_password
-   DB_NAME=employee_portal_db
-   AWS_REGION=ap-south-1
-   S3_BUCKET_NAME=your-s3-bucket
+```bash
+python -m venv venv
+```
 
-5. **Run the local development server:**
-   python app.py
-   Open http://127.0.0.1:5000/ in your browser.
+Activate it:
+
+```bash
+# Windows
+venv\Scripts\activate
+
+# Linux / macOS
+source venv/bin/activate
+```
+
+**3. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**4. Configure environment variables**
+
+Create a `.env` file in the project root:
+
+```env
+SECRET_KEY=your_secret_key
+FLASK_ENV=development
+
+DB_HOST=127.0.0.1
+DB_USER=root
+DB_PASSWORD=your_local_db_password
+DB_NAME=employee_portal_db
+
+AWS_REGION=ap-south-1
+S3_BUCKET_NAME=your-s3-bucket
+```
+
+**5. Start the development server**
+
+```bash
+python app.py
+```
+
+Open http://127.0.0.1:5000/ in your browser.
 
 ---
 
-## 📖 Key Engineering Learnings
+### What I Learned
 
-Building and deploying Smart Employee Portal provided practical experience with:
-
-- **Cloud Security Engineering:** Implemented least-privilege IAM roles and isolated database layers in private VPC subnets to protect application data.
-- **Production Deployment:** Managed Linux server configuration, environment variable isolation, and web server routing for a live Flask application.
-- **Observability:** Configured CloudWatch alarms and SNS notification pipelines to proactively monitor cloud infrastructure health.
+- Working with AWS services to deploy and manage a web application.
+- Configuring VPC networking, subnets and security groups.
+- Implementing role-based access control and secure document management.
+- Integrating Amazon S3 for document storage and Amazon RDS for database management.
+- Configuring application load balancing and Linux-based deployment.
+- Monitoring infrastructure with CloudWatch and automating alerts through SNS.
+- Managing application configuration and credentials through environment variables and IAM roles.
 
 ---
 
-## 👤 Author
+### Author
 
-**Kavin Thamil A**  
-- **LinkedIn:** https://www.linkedin.com/in/kavinthamil  
-- **GitHub:** https://github.com/Kavin-Thamil  
-- **Email:** kavinthamil01@gmail.com
+**Kavin Thamil A**
+
+[GitHub](https://github.com/Kavin-Thamil) · [LinkedIn](https://linkedin.com/in/kavinthamil) · [Email](mailto:kavinthamil01@gmail.com)
